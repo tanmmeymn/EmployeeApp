@@ -8,6 +8,16 @@ import DEPARTMENT_FIELD from '@salesforce/schema/Employee_Details__c.Department_
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
 import { NavigationMixin } from 'lightning/navigation';
 
+
+const ROW_ACTIONS = [
+
+    { label: 'View', name: 'view', iconName: 'utility:preview' },
+    { label: 'Edit', name: 'edit', iconName: 'utility:edit' },
+    { label: 'Delete', name: 'delete', iconName: 'utility:delete' },
+    { label: 'Send Eamil', name: 'sendEmail', iconName: 'utility:email' }
+
+]
+
 const tablecolumns = [
     { label: 'Emp Code', fieldName: 'Name' },
     { label: 'Emp Name', fieldName: 'Employee_Name__c' },
@@ -15,10 +25,19 @@ const tablecolumns = [
     { label: 'Emp Phone', fieldName: 'Phone__c' },
     { label: 'Emp Email', fieldName: 'Email__c' },
     { label: 'Emp Department', fieldName: 'Department__c' },
+    /*
     {
+    //implemented for PRevioud Scenario
         label: 'Action', type: 'button', initialWidth: 130,
         typeAttributes: {
-            label: 'View', name: 'View', iconName: 'utility:preview', iconPostion: 'left', variant: 'brand'
+            //label: 'View', name: 'View', iconName: 'utility:preview', iconPostion: 'left', variant: 'brand'
+        }    
+    }*/
+    // impletation for new scenario
+    {
+        type: 'action',
+        typeAttributes: {
+            rowActions: ROW_ACTIONS
         }
     }
 
@@ -194,11 +213,30 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
 
         const selectedEmp = event.detail.row;
         console.log('Record Name is---->', selectedEmp.Employee_Name__c);
-
-        if (actionName === 'View') {
+        // implemented for Old Viev button Scenario\
+        /*
+        if (actionName === 'view') {
             // call the method which will navigate the record 
 
             this.navigateToEmpRecord(selectedEmp.Id);
+        }
+            */
+
+        // new scenario
+        switch (actionName) {
+            case 'view': this.navigateToEmpRecord(selectedEmp.Id);
+                break;
+            case 'edit':
+                this.showToast('INFO', 'Edit functionality will be implemented','Info');
+                break;
+            case 'delete':
+                this.showToast('INFO', 'Delete functionality will be implemented','Info');
+                break;
+            case 'sendEmail':
+                this.showToast('INFO', 'Send Email functionality will be implemented','Info');
+                break;
+
+
         }
     }
 
@@ -213,7 +251,7 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
 
         /*
             .then(() => {
-
+    
                 //this.employee={ Employee_Name__c: '', Department__c: '', Phone__c: '', Email__c: '' };
                 return refreshApex(this.wiredResultData);
             }).catch(error => {
@@ -223,3 +261,6 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
 
     }
 }
+
+
+

@@ -1,6 +1,6 @@
 <template>
     <lightning-card title="Employee Detail List" icon-name="standard:employee">
-<div> hi</div>
+
         <div class="slds-p-around_medium">
             <!--Choose Deparment-->
             <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-end">
@@ -24,8 +24,7 @@
                 <div style="height: 300px;">
                     <lightning-datatable key-field="Id" 
                     data={employeeRecs} 
-                    columns={columns} 
-                    hide-checkbox column="false"
+                    columns={columns}
                     show-row-number-column
                     onrowaction={handleRowAction}>
                     </lightning-datatable>
