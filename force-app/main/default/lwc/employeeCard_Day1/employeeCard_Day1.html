@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Employee Dashboard">
+        <div class="container">
+            <h2> Welcome to My tutorials </h2>
+            <hr>
+            <p><strong>Name: </strong>{empName}</p>
+            <p><strong>Designation: </strong>{empDesignation}</p>
+            <p><strong>Department: </strong>{department}</p>
+            <p><strong>Experience: </strong>{empExperience}</p>
+            <p><strong>Project: </strong>{project}</p>
+            <hr>
+            <div>
+                <lightning-button variant="brand" label="Active" title="Primary action" onclick={handleActive} class="slds-m-left_x-small"></lightning-button>&nbsp; &nbsp;
+                <lightning-button variant="brand" label="OnLeave" title="Primary action" onclick={handleOnLeave} class="slds-m-left_x-small"></lightning-button>&nbsp; &nbsp;
+                <lightning-button variant="brand" label="Inactive" title="Primary action" onclick={handleInActive} class="slds-m-left_x-small"></lightning-button>
+            </div>
+            <hr>
+            <div>
+            <h3>Employee Status</h3>
+            <template lwc:if={isActive}>
+                <div class="active">
+                    Employee is Active
+                </div>
+            </template>
+            <template lwc:elseif={isOnLeave}>
+                <div class="leave">
+                    Employee on Leave
+                </div>
+            </template>
+            
+
+            <template lwc:else>
+                <div class="inactive">
+                    Employee Inactive
+                </div>
+            </template>
+        </div>
+        </div>
+
+    </lightning-card>
+</template>

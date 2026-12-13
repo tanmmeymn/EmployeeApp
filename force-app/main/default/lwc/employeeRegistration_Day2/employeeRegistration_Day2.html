@@ -1,0 +1,81 @@
+<template>
+    <lightning-card title="Employee Registration From " icon-name="standard:employee">
+        <div class="slds-p-around_samll">
+            <div class="slds-grid slds-wrap">
+                <!--LEFT SECTION-->
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12">
+                    <lightning-input type="text" label="Enter Name" placeholder="type here..." minlength="4" required
+                    value={empName} onchange={handleName}></lightning-input>
+
+                    <lightning-input 
+                    type="email" label="Email Address" value={empEmail} placeholder="user@example.com" 
+                    onchange={handleEmail} message-when-type-mismatch="Please enter a valid email address." required>
+                    </lightning-input>
+
+                    <lightning-input 
+                    type="tel" label="Phone Number" value={empPhone} pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                    message-when-pattern-mismatch="Please enter a valid phone number (e.g., 123-456-7890)"
+                    onchange={handlePhoneChange} required>
+                    </lightning-input>
+
+                    <lightning-input type="number" label="Enter Salary" placeholder="type here..." minlength="4"
+                    value={empSalary} onchange={handleSalary}></lightning-input>
+
+                    <lightning-input type="date" label="Enter Joining Date" placeholder="type here..." 
+                    value={empJoiningDate} onchange={handleDate}></lightning-input>
+
+                    <lightning-combobox
+                    label="Department"
+                    value={empDept}
+                    options={deptOptions}
+                    onchange={handleDept}
+                    ></lightning-combobox>
+
+                    <lightning-textarea label ="Address" placeholder="type here..." value={empAddress}
+                    onchange={handleAddress} ></lightning-textarea>
+                    
+
+                    <lightning-input type="checkbox" label="Accept Terms and Conditions" checked={isChecked}
+                    onchange={handleCheckbox} ></lightning-input>
+
+                    <lightning-input type="toggle" label="Employee Active" checked={isActive}
+                    onchange={handleToggle} ></lightning-input>
+
+                    <lightning-button variant="brand" label="Save"  onclick={handleSave} class="slds-m-left_x-small"></lightning-button>&nbsp; &nbsp;
+                    <lightning-button variant="neutral" label="Reset"  onclick={handleRest} class="slds-m-left_x-small"></lightning-button>&nbsp; &nbsp;
+                    <lightning-button variant="destructive" label="Delete"  onclick={handleDelete} class="slds-m-left_x-small"></lightning-button>
+                    
+
+
+                </div>
+                <!--Right Section-->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+                    <div class="Preview Card">
+                        <h2> Employee Preview </h2>
+                        <hr>
+                        <p><strong> Name:</strong></p>{empName}
+                        <p><strong> Email:</strong></p>{empEmail}
+                        <p><strong> Phone:</strong></p>{empPhone}
+                        <p><strong> Salary:</strong></p>{empSalary}
+                        <p><strong> Joining Date:</strong></p>{empJoiningDate}
+                        <p><strong> Department:</strong></p>{empDept}
+                        <p><strong> Address:</strong></p>{empAddress}
+                        <p><strong> Terms Accepted:</strong></p>{isChecked}
+                        <p>
+                            <strong> Employee Status:</strong>
+                            <template lwc:if={isActive}>
+                                Active 
+                            </template>
+                            <template lwc:else>
+                                Inactive 
+                            </template>
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </lightning-card>
+</template>
