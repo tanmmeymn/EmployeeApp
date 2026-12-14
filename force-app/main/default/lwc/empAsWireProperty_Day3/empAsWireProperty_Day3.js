@@ -1,6 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import getEmpDetails from '@salesforce/apex/EmployeeDirectoryController.getEmpDetails';
 import createEmployeeRecord from '@salesforce/apex/EmployeeDirectoryController.createEmployeeRecord';
+import updateEmployeeRecord from '@salesforce/apex/EmployeeDirectoryController.updateEmployeeRecord';
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import { refreshApex } from '@salesforce/apex';
 import EMPLOYEEDETAILS_OBJECT from '@salesforce/schema/Employee_Details__c';
@@ -49,7 +50,20 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
     employeeRecs;      // holds the records returned by Apex
     error;             // holds the error, if any
     isLoaded = false;  // true once the wire has finished for the current department
+    
+    showForm = false;
+    employee = { Employee_Name__c: '', Department__c: '', Phone__c: '', Email__c: '' };
+    wiredResultData;
+    isEditMode= false;
 
+
+    get modalTitle(){
+        return this.isEditMode?'Update Employee':'Add Employee';
+    }
+
+    get buttonLabel(){
+        return this.isEditMode?'Update':'Create';
+    }
     /* 
     // For hard coded picklist values-----static data
     deptOptions = [
@@ -85,9 +99,7 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
     }
 
 
-    showForm = false;
-    employee = { Employee_Name__c: '', Department__c: '', Phone__c: '', Email__c: '' };
-    wiredResultData;
+    
 
 
 
@@ -159,9 +171,11 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
     }
 
     handleForm() {
-        console.log('Add Employee Button is clicked,show form');
         this.showForm = true;
-        console.log('Form  showing now====', this.showForm);
+        this.isEditMode=false;
+        this.employee = { Employee_Name__c: '', Department__c: '', Phone__c: '', Email__c: '' };
+        console.log('Add Employee Button is clicked,show form');
+        console.log('Form  showing now ====', this.showForm);
     }
 
     handleInputChange(event) {
@@ -184,8 +198,9 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
     }
 
     // on click on create method thi willbe called
-    handleCreateEmployeeRec() {
-        console.log('Create Employee button is clicked');
+    handleSaveEmployeeRec() {
+        if( !this.isEditMode){
+            console.log('Create Employee button is clicked');
         createEmployeeRecord({
             empRec: this.employee
         }).then(() => {
@@ -196,6 +211,21 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
         }).catch(error => {
             this.showToast('ERROR', error.body.message, 'error');
         });
+        }
+        else{
+            console.log('Update  Employee button is clicked');
+            updateEmployeeRecord({
+                empUpdatedRec:this.employee
+            }).then(() => {
+            this.showToast('SUCCESS', 'Employee Updated Successfully', 'success');
+            this.showForm = false;
+            this.employee = { Employee_Name__c: '', Department__c: '', Phone__c: '', Email__c: '' };
+            return refreshApex(this.wiredResultData);
+        }).catch(error => {
+            this.showToast('ERROR', error.body.message, 'error');
+        });
+        }
+        
     }
 
     showToast(title, message, variant) {
@@ -227,7 +257,10 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
             case 'view': this.navigateToEmpRecord(selectedEmp.Id);
                 break;
             case 'edit':
-                this.showToast('INFO', 'Edit functionality will be implemented','Info');
+                //this.showToast('INFO', 'Edit functionality will be implemented','Info');
+                this.isEditMode= true;
+                this.employee={...selectedEmp};
+                this.showForm=true;
                 break;
             case 'delete':
                 this.showToast('INFO', 'Delete functionality will be implemented','Info');
@@ -235,6 +268,9 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
             case 'sendEmail':
                 this.showToast('INFO', 'Send Email functionality will be implemented','Info');
                 break;
+
+                default:
+                    this.showToast('ERROR', 'Unknown Error ','Error');
 
 
         }

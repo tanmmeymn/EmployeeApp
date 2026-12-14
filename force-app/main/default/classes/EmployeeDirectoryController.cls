@@ -36,7 +36,26 @@ public class EmployeeDirectoryController {
                 system.debug('Record has been sucessfully inserted through the apex class method');
             }
             else {
-                system.debug('NO dat is present to insert ');
+                system.debug('No data is present to insert ');
+            }
+
+        }catch(exception e){
+            throw  new AuraHandledException(e.getMessage());
+        }
+        
+
+
+    }
+
+    @AuraEnabled
+    public static void  updateEmployeeRecord(Employee_Details__c empUpdatedRec){
+        try{
+            if(empUpdatedRec!= null){
+                UPDATE empUpdatedRec;
+                system.debug('Record has been sucessfully updated through the apex class method');
+            }
+            else {
+                system.debug('No data is present to update ');
             }
 
         }catch(exception e){

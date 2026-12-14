@@ -62,13 +62,15 @@
                     <div class="slds-modal__container">
                         <header class="slds-modal__header">
                             <h2 class="slds-text-heading_medium">
-                                Add new Employee
+                                {modalTitle}
                             </h2>
                         </header>
 
                         <div>
-                            <lightning-input label="Employee name" name="Employee_Name__c" requried 
-                            onchange={handleInputChange}>
+                            <lightning-input label="Employee name" 
+                            name="Employee_Name__c" required 
+                            onchange={handleInputChange}
+                            value={employee.Employee_Name__c}>
                             </lightning-input>
 
                             <lightning-combobox
@@ -77,23 +79,27 @@
                             options={deptOptions}
                             required
                             onchange={handleInputChange}
+                            value={employee.Department__c}
                             ></lightning-combobox>
                             <lightning-input 
                             type="tel" label="Phone Number" 
-                            value={empPhone}
+                            value={employee.Phone__c}
                             name="Phone__c"
                             placeholder="Enter in 123-456-7890 format "
-                            onchange={handleInputChange} required>
+                            required
+                            onchange={handleInputChange} 
+                            >
                     </lightning-input>
                     <lightning-input 
-                    type="email" label="Email Address" value={empEmail} name="Email__c" placeholder="user@example.com" 
-                    onchange={handleInputChange} message-when-type-mismatch="Please enter a valid email address." required>
+                    type="email" label="Email Address"  name="Email__c" placeholder="user@example.com" 
+                    onchange={handleInputChange} message-when-type-mismatch="Please enter a valid email address." required
+                    value={employee.Email__c}>
                     </lightning-input>
 
                         </div>
                         <footer class="slds-modal__footer">
                             <lightning-button label= "Cancel" onclick={handleCloseModal} variant="Neutral"></lightning-button>&nbsp;&nbsp;
-                            <lightning-button label= "Create" onclick={handleCreateEmployeeRec} variant="Brand"></lightning-button>&nbsp;&nbsp;
+                            <lightning-button label= {buttonLabel} onclick={handleSaveEmployeeRec} variant="Brand"></lightning-button>&nbsp;&nbsp;
                         </footer>
                     </div>
 
