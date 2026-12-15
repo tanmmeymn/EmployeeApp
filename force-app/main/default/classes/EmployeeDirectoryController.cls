@@ -65,4 +65,16 @@ public class EmployeeDirectoryController {
 
 
     }
+    @AuraEnabled
+    public static void deletEmployeeRecord (Id deleteEmpRecId){
+        try{
+            if(deleteEmpRecId!= null){
+                Employee_Details__c empRecord= [SELECT Id from Employee_Details__c where Id=:deleteEmpRecId limit 1 ];
+                DELETE empRecord;
+            }
+
+        } catch(exception e){
+            throw  new AuraHandledException(e.getMessage());
+        }
+    }
 }

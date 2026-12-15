@@ -2,13 +2,15 @@ import { LightningElement, wire } from 'lwc';
 import getEmpDetails from '@salesforce/apex/EmployeeDirectoryController.getEmpDetails';
 import createEmployeeRecord from '@salesforce/apex/EmployeeDirectoryController.createEmployeeRecord';
 import updateEmployeeRecord from '@salesforce/apex/EmployeeDirectoryController.updateEmployeeRecord';
+
+import deletEmployeeRecord from'@salesforce/apex/EmployeeDirectoryController.deletEmployeeRecord';
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import { refreshApex } from '@salesforce/apex';
 import EMPLOYEEDETAILS_OBJECT from '@salesforce/schema/Employee_Details__c';
 import DEPARTMENT_FIELD from '@salesforce/schema/Employee_Details__c.Department__c';
 import { getObjectInfo, getPicklistValues } from 'lightning/uiObjectInfoApi';
 import { NavigationMixin } from 'lightning/navigation';
-
+import LightningConfirm from 'lightning/confirm';
 
 const ROW_ACTIONS = [
 
@@ -263,7 +265,8 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
                 this.showForm=true;
                 break;
             case 'delete':
-                this.showToast('INFO', 'Delete functionality will be implemented','Info');
+                //this.showToast('INFO', 'Delete functionality will be implemented','Info');
+                this.handleDeleteEmployee(selectedEmp.Id)
                 break;
             case 'sendEmail':
                 this.showToast('INFO', 'Send Email functionality will be implemented','Info');
@@ -275,6 +278,32 @@ export default class EmpAsWireProperty_Day3 extends NavigationMixin(LightningEle
 
         }
     }
+    // Delete method
+    async handleDeleteEmployee(recordId){
+        const result = await LightningConfirm.open({
+            message: 'Are you sure, you want to delete the Employee record?',
+            label: 'Confirm deletion?',
+            theme: 'header',
+        });
+        console.log('confirm result', result);
+        if(result){
+            this.deleteEmployee(recordId);// call apex call method to delete the record
+        }
+    }
+
+    deleteEmployee(recordId){
+        deletEmployeeRecord({
+            deleteEmpRecId:recordId
+        })
+        .then(()=>{
+            this.showToast('Record Deleted ', 'Employee Record Deleted ', 'success');
+            return refreshApex(this.wiredResultData);
+    }).catch(error=>{
+        this.showToast('ERROR', error.body.message, 'error');
+                console.log('Error is ', error);
+
+    })
+        }
 
     navigateToEmpRecord(recordId) {
         this[NavigationMixin.Navigate]({
